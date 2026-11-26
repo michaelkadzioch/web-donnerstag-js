@@ -2,24 +2,41 @@ const boxHour = document.getElementById('stunde');
 const boxMinute = document.getElementById('minute');
 const boxSecond = document.getElementById('sekunde');
 
+const boxDayOfWeek = document.getElementById('wochentag');
 const boxDay = document.getElementById('tag');
 const boxMonth = document.getElementById('monat');
 const boxYear = document.getElementById('jahr');
 
-const boxDebug = document.getElementById('debug-output');
 
-let sec = 0;
+const monthName = [
+    'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+    'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'
+];
 
-boxHour.innerHTML = 19;
-boxMinute.innerHTML = 0;
-boxSecond.innerHTML = sec;
-boxDay.innerHTML = 333;
-boxMonth.innerHTML = 77;
-boxYear.innerHTML = 2345;
+const dayName = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 
+
+// Zeitstring aus Systemzeit lesen
 const date = new Date();
 
-boxDebug.innerHTML = date;
+let seconds = date.getSeconds().toString();
+let minutes = date.getMinutes().toString();
+let hours = date.getHours().toString();
+
+let day = date.getDate().toString();
+let month = date.getMonth();
+let year = date.getFullYear().toString();
+let dayOfWeek = date.getDay();
+
+boxHour.innerHTML = hours.padStart(2, '0');
+boxMinute.innerHTML = minutes.padStart(2, '0');
+boxSecond.innerHTML = seconds.padStart(2, '0');
+
+boxDayOfWeek.innerHTML = dayName[dayOfWeek];
+boxDay.innerHTML = day;
+boxMonth.innerHTML = monthName[month];
+boxYear.innerHTML = year;
+
 
 
 // setInterval(function() {
