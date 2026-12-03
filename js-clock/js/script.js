@@ -16,26 +16,35 @@ const monthName = [
 const dayName = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 
 
-// Zeitstring aus Systemzeit lesen
-const date = new Date();
+clock();
 
-let seconds = date.getSeconds().toString();
-let minutes = date.getMinutes().toString();
-let hours = date.getHours().toString();
+setInterval(function() {
+    clock();
+}, 1000);
 
-let day = date.getDate().toString();
-let month = date.getMonth();
-let year = date.getFullYear().toString();
-let dayOfWeek = date.getDay();
 
-boxHour.innerHTML = hours.padStart(2, '0');
-boxMinute.innerHTML = minutes.padStart(2, '0');
-boxSecond.innerHTML = seconds.padStart(2, '0');
+function clock() {
+    // Zeitstring aus Systemzeit lesen
+    const date = new Date();
 
-boxDayOfWeek.innerHTML = dayName[dayOfWeek];
-boxDay.innerHTML = day;
-boxMonth.innerHTML = monthName[month];
-boxYear.innerHTML = year;
+    let seconds = date.getSeconds().toString();
+    let minutes = date.getMinutes().toString();
+    let hours = date.getHours().toString();
+
+    let day = date.getDate().toString();
+    let month = date.getMonth();
+    let year = date.getFullYear().toString();
+    let dayOfWeek = date.getDay();
+
+    boxHour.innerHTML = hours.padStart(2, '0');
+    boxMinute.innerHTML = minutes.padStart(2, '0');
+    boxSecond.innerHTML = seconds.padStart(2, '0');
+
+    boxDayOfWeek.innerHTML = dayName[dayOfWeek];
+    boxDay.innerHTML = day;
+    boxMonth.innerHTML = monthName[month];
+    boxYear.innerHTML = year;
+}
 
 
 
